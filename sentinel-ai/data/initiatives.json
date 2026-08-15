@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Cloud Migration",
+    "description": "Migrate core workloads from on-premise data centres to cloud infrastructure.",
+    "owner": "Head of Infrastructure",
+    "status": "Active",
+    "priority": "High",
+    "start_date": "2026-01-01",
+    "end_date": "2026-05-31",
+    "budget": 1200000,
+    "business_criticality": 5
+  },
+  {
+    "name": "Enterprise Data Platform",
+    "description": "Build a unified cloud data platform (lake + warehouse + pipelines) for the enterprise.",
+    "owner": "Chief Data Officer",
+    "status": "Active",
+    "priority": "High",
+    "start_date": "2026-02-15",
+    "end_date": "2026-07-31",
+    "budget": 1500000,
+    "business_criticality": 5
+  },
+  {
+    "name": "API Modernisation",
+    "description": "Replace point-to-point legacy integrations with a modern API layer and integration middleware.",
+    "owner": "Head of Integration",
+    "status": "Active",
+    "priority": "High",
+    "start_date": "2026-02-01",
+    "end_date": "2026-06-30",
+    "budget": 900000,
+    "business_criticality": 4
+  },
+  {
+    "name": "Customer Experience Modernisation",
+    "description": "Rebuild the customer-facing digital channel on modern APIs and design system.",
+    "owner": "Head of Digital Channels",
+    "status": "Planned",
+    "priority": "Medium",
+    "start_date": "2026-05-01",
+    "end_date": "2026-09-30",
+    "budget": 800000,
+    "business_criticality": 3
+  },
+  {
+    "name": "AI Customer Support",
+    "description": "Deploy an AI-powered customer support assistant using enterprise data and knowledge base.",
+    "owner": "Head of AI",
+    "status": "Planned",
+    "priority": "High",
+    "start_date": "2026-06-01",
+    "end_date": "2026-10-31",
+    "budget": 1100000,
+    "business_criticality": 4
+  },
+  {
+    "name": "Cybersecurity Transformation",
+    "description": "Roll out a zero-trust security framework across cloud and legacy environments.",
+    "owner": "CISO",
+    "status": "Active",
+    "priority": "High",
+    "start_date": "2026-01-15",
+    "end_date": "2026-08-31",
+    "budget": 1000000,
+    "business_criticality": 5
+  },
+  {
+    "name": "ERP Modernisation",
+    "description": "Replace the legacy ERP system with a modern cloud ERP.",
+    "owner": "Head of Finance Systems",
+    "status": "Planned",
+    "priority": "Medium",
+    "start_date": "2026-04-01",
+    "end_date": "2026-12-31",
+    "budget": 2000000,
+    "business_criticality": 4
+  },
+  {
+    "name": "Digital Payment Platform",
+    "description": "Launch a modern digital payments platform for B2B customers.",
+    "owner": "Head of Payments",
+    "status": "Planned",
+    "priority": "High",
+    "start_date": "2026-06-15",
+    "end_date": "2026-11-30",
+    "budget": 1300000,
+    "business_criticality": 4
+  },
+  {
+    "name": "Workforce Digitalisation",
+    "description": "Introduce a self-service employee portal integrated with the modern ERP.",
+    "owner": "Head of HR Technology",
+    "status": "Planned",
+    "priority": "Low",
+    "start_date": "2026-08-01",
+    "end_date": "2026-12-15",
+    "budget": 400000,
+    "business_criticality": 2
+  },
+  {
+    "name": "Business Intelligence Transformation",
+    "description": "Deliver enterprise-wide BI dashboards on top of the new data platform.",
+    "owner": "Head of Analytics",
+    "status": "Planned",
+    "priority": "Medium",
+    "start_date": "2026-07-01",
+    "end_date": "2026-10-15",
+    "budget": 350000,
+    "business_criticality": 3
+  }
+]

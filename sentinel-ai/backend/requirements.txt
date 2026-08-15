@@ -1,0 +1,3 @@
+# Only third-party dependency in the whole project.
+# Everything else (http.server, sqlite3, json, urllib) is Python 3 stdlib.
+networkx>=3.0

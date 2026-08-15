@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Cloud & Infrastructure Team",
+    "specialisation": "Cloud platforms, networking, IaC",
+    "capacity": 100
+  },
+  {
+    "name": "Data Engineering Team",
+    "specialisation": "Data platforms, pipelines, warehousing",
+    "capacity": 100
+  },
+  {
+    "name": "AI/ML Team",
+    "specialisation": "Applied AI, ML models, NLP",
+    "capacity": 100
+  },
+  {
+    "name": "Application Development Team",
+    "specialisation": "Web/mobile app engineering",
+    "capacity": 100
+  },
+  {
+    "name": "Integration Team",
+    "specialisation": "APIs, middleware, systems integration",
+    "capacity": 100
+  },
+  {
+    "name": "Cybersecurity Team",
+    "specialisation": "Security architecture, identity, compliance",
+    "capacity": 100
+  },
+  {
+    "name": "Business Analysis Team",
+    "specialisation": "Process design, requirements, change mgmt",
+    "capacity": 100
+  }
+]

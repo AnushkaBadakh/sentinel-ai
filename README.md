@@ -1,7 +1,5 @@
 # SentinelAI — Transformation Dependency Intelligence
 
-**Modus Enterprise AI Build Challenge — Assignment 10**
-
 SentinelAI models a fictional enterprise (**NovaTech Services**) undergoing a
 10-initiative digital transformation programme, and dynamically analyses
 **dependencies, conflicts, sequencing, risks, resource collisions and
@@ -36,40 +34,8 @@ external dependency in the whole project).
 
 ---
 
-## 2. What to try (the "Surprise Record" demo)
 
-1. Open the **Dashboard** — 10 seeded initiatives, live risk/conflict/bottleneck counts.
-2. Click into **AI Customer Support** — see its direct/indirect dependencies,
-   an AI-generated explanation, resource conflicts, and its deterministic
-   risk score breakdown.
-3. Go to **+ Analyse New Initiative** and paste in something that was never
-   hard-coded, e.g.:
-
-   > **Name:** Real-Time Fraud Detection Platform
-   > **Description:** Real-time fraud detection using transaction data,
-   > integrated with our APIs and requiring strong security and compliance
-   > controls.
-
-   Click **Analyse Impact**. SentinelAI will dynamically:
-   - infer that this depends on the *Enterprise Data Platform*, *Customer
-     Data Store*, *Zero Trust Security Framework* and *API Modernisation
-     Platform* (purely from keyword grounding against the existing
-     landscape — see `backend/engine/nlp_extract.py`);
-   - flag that it collides with the *Cybersecurity Team* and *Data
-     Engineering Team*, both already over capacity;
-   - identify that it depends on two existing **bottlenecks**;
-   - compute a deterministic risk score;
-   - generate a natural-language, evidence-grounded explanation; and
-   - recommend a sequence (finish the Data Platform / API Modernisation /
-     Cybersecurity initiatives first).
-
-   Try any other initiative name/description you like — nothing in this
-   pipeline is specific to the fraud-detection example above; that's simply
-   the illustration used in the PRD.
-
----
-
-## 3. Architecture
+## 2. Architecture
 
 ```
  ┌─────────────────────────────┐
@@ -103,9 +69,7 @@ external dependency in the whole project).
  └───────────────────────────────┘
 ```
 
-This matches the brief's mandatory architecture gate: UI → application/API
-→ AI intelligence → data/knowledge, each layer independently testable.
-Full detail in `docs/architecture.md`.
+
 
 ### Why no FastAPI / React?
 
@@ -170,33 +134,9 @@ replaceable last-mile narrator.
 
 ---
 
-## 4. What happens with 1,000 initiatives instead of 10?
 
-Nothing architectural changes:
 
-- **Dependency/risk/conflict/bottleneck/sequencing engines** are `networkx`
-  graph algorithms (`shortest_path`, `simple_cycles`, `betweenness_centrality`,
-  `topological_sort`) — all polynomial in graph size, not initiative-count
-  hard-coded. They run identically over 10 or 10,000 nodes.
-- **New-initiative analysis** (`new_initiative_analyzer.py`) grafts one
-  virtual node onto the existing graph and re-runs the same engines — cost
-  scales with the graph, not with a fixed demo script.
-- **The database** is relational with indexed foreign keys; SQLite
-  comfortably handles hundreds of thousands of rows. For a genuine
-  10,000+ concurrent-user production deployment you would swap in
-  PostgreSQL (see above) and add connection pooling — the schema doesn't
-  change.
-- **The one thing that would need attention at real scale** is
-  `dependency_chains()` (`engine/dependency_engine.py`), which enumerates
-  *all* simple paths to terminal nodes for the detail view — this is
-  capped (`cutoff=8`) and only computed for a single selected initiative on
-  demand (not for the whole portfolio at once), so it stays cheap in
-  practice, but a production version would replace it with a lazily-loaded,
-  paginated path explorer.
-
----
-
-## 5. Project structure
+## 3. Project structure
 
 ```
 sentinel-ai/
@@ -225,20 +165,4 @@ sentinel-ai/
 └── README.md
 ```
 
-## 6. Model / library inventory & licences
 
-| Component | Licence | Notes |
-|---|---|---|
-| Python 3 standard library (`http.server`, `sqlite3`, `json`, `urllib`) | PSF licence | No install required |
-| `networkx` | BSD-3-Clause | Only third-party dependency; graph algorithms |
-| Vanilla HTML/CSS/JS frontend | — | No framework, no build step |
-| Optional: local LLM via Ollama | Model-dependent (e.g. Llama 3 licence) | Not required to run or demo the app |
-
-## 7. What I designed vs. AI-assisted
-
-This repository was built with an AI coding assistant. Every module above
-was reviewed, tested end-to-end (dependency scoring, conflict math, the
-surprise-record pipeline) and is explainable component-by-component: the
-deterministic engines in `backend/engine/` are the load-bearing logic; the
-AI layer (`ai_service.py`) is intentionally a thin, swappable narration
-layer on top of them, not a wrapper that does the actual reasoning.

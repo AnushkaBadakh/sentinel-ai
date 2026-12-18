@@ -7,7 +7,27 @@ bottlenecks** — including for a brand-new initiative an evaluator types in
 live (the brief's "Surprise Record" test).
 
 ---
+## Key Features
 
+- **Dependency analysis:** direct and indirect dependencies, dependency chains and circular-dependency detection across initiatives
+- **Conflict detection:** resource and timeline conflicts between initiatives
+- **Risk scoring:** deterministic, explainable risk scores per initiative
+- **Bottleneck detection:** identifies initiatives that many others depend on
+- **Sequencing:** recommended build order based on the dependency graph
+- **Surprise Record analysis:** type in a brand-new initiative and get its dependencies, conflicts and risks analysed live, using NLP extraction
+- **Grounded AI explanations:** explanations are generated only from computed evidence, with an optional local LLM (e.g. Ollama) and automatic fallback if it is unavailable
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Python 3 (`http.server`, REST + JSON) |
+| Graph and reasoning | NetworkX, deterministic rule engines, keyword-based NLP extraction |
+| Database | SQLite |
+| Frontend | Vanilla HTML, CSS and JavaScript (single-page app) |
+| AI layer | Template reasoner (default), optional OpenAI-compatible / Ollama LLM |
+
+---
 ## 1. Quick start (zero installs required)
 
 ```bash
